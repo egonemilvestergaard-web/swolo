@@ -50,7 +50,7 @@ input,textarea{font-size:16px}
 //# sourceMappingURL=preact.min.umd.js.map
 </script>
 <script>
-var APP_VERSION = '1.1';
+var APP_VERSION = '1.2';
 
 var h = preact.h, PComponent = preact.Component;
 function G(S, p) {
@@ -1493,9 +1493,16 @@ class App extends Component {
 }
 
 preact.render(h(App, {}), document.getElementById('root'));
-fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
-  if (v && v.version && v.version !== APP_VERSION && sessionStorage.getItem('swolo_reloaded') !== v.version) { sessionStorage.setItem('swolo_reloaded', v.version); location.reload(); }
-}).catch(function () {});
+function checkUpdate() {
+  fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
+    if (v && v.version && v.version !== APP_VERSION && sessionStorage.getItem('swolo_reloaded') !== v.version) {
+      sessionStorage.setItem('swolo_reloaded', v.version);
+      location.replace(location.pathname + '?v=' + encodeURIComponent(v.version));
+    }
+  }).catch(function () {});
+}
+checkUpdate();
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') checkUpdate(); });
 </script>
 </body>
 </html>
