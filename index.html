@@ -38,8 +38,9 @@ button:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 @media (prefers-reduced-motion: reduce){.tdot,.pulse{animation:none}button{transition:none}}
 
-html,body{height:100%;background:#000;overscroll-behavior:none}
-#root{height:100%;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;background:#000}
+html,body{height:100%;margin:0;background:#000;overscroll-behavior:none}
+#root{height:100%}
+.app{padding-top:env(safe-area-inset-top)!important;padding-bottom:env(safe-area-inset-bottom)!important;max-width:none!important}
 input,textarea{font-size:16px}
 </style>
 </head>
@@ -49,7 +50,7 @@ input,textarea{font-size:16px}
 //# sourceMappingURL=preact.min.umd.js.map
 </script>
 <script>
-var APP_VERSION = '1.0';
+var APP_VERSION = '1.1';
 
 var h = preact.h, PComponent = preact.Component;
 function G(S, p) {
